@@ -3,7 +3,7 @@
 studio_run <- function(inputs, params) {
  p <- params; d <- inputs; k <- c(p$kDPM,p$kRPM,p$kBIO,p$kHUM,0)
  maxdef <- (20+1.3*p$clay-0.01*p$clay^2)*p$depth/23
- x <- 1.67*(1.85+1.60*exp(-0.0786*p$clay)); deficit <- 0
+ x <- 1.67*(1.85+1.60*exp(-0.0786*p$clay)); deficit <- if(is.null(p$initialDeficit)) 0 else p$initialDeficit
  iom <- p$initialIOM; pools <- c(p$initialDPM,p$initialRPM,p$initialBIO,p$initialHUM,iom)
  step <- function(i) {
   cap <- if(d$cover[i]==1) maxdef else maxdef/1.8
